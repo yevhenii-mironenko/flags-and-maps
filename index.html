@@ -140,6 +140,7 @@ select{width:100%;padding:0 10px;color:var(--ink)}
 <label><span>Мова / Language / Dil</span><select id="lang"><option value="uk" lang="uk">Українська</option><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option></select></label>
 </div>
 <label class="tog"><input type="checkbox" id="offs"><span><b data-t="offs">Вимикати вгадані</b><span data-t="offsHint"></span></span></label>
+<label class="tog"><input type="checkbox" id="zoom"><span><b data-t="zoom"></b><span data-t="zoomHint"></span></span></label>
 <div id="rnd" hidden><p id="round"></p><button id="again" data-t="again">Почати коло знову</button></div>
 <div class="bar" id="bar" aria-hidden="true"></div>
 <p id="stat"></p><p id="day"></p>
@@ -198,7 +199,7 @@ for(const g in GAMES){const G=GAMES[g],fam=G.famous.split(' ');G.rank={};[...fam
 // Прогрес: s["режим:країна"] = [рівень 0–5, час наступного показу]
 const KEY='prapory1', MIN=6e4, DAY=864e5, GAP=[MIN,10*MIN,DAY,3*DAY,7*DAY,21*DAY];
 const one=()=>({mode:'fc',reg:'all',ans:'pick'});
-const fresh=()=>({s:{},game:'world',set:one(),setUs:one(),day:{d:'',n:0,ok:0},lang:'uk',off:false,r:{}});
+const fresh=()=>({s:{},game:'world',set:one(),setUs:one(),day:{d:'',n:0,ok:0},lang:'uk',off:false,zoom:true,r:{}});
 let st=fresh();
 const load=h=>{let o=h&&h.st;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o&&o.s)st={...fresh(),...o}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
@@ -223,7 +224,7 @@ function mapBox(box,onpick){
     const s=size();v.w=Math.min(full(),Math.max(22,v.w));
     const h=v.w*s.h/s.w,lim=(c,half,max)=>half*2>=max+300?max/2:Math.min(max+150-half,Math.max(half-150,c));
     v.x=lim(v.x,v.w/2,W);v.y=lim(v.y,h/2,M.h);svg.setAttribute('viewBox',`${v.x-v.w/2} ${v.y-h/2} ${v.w} ${h}`);
-    const u=v.w/s.w;for(const d of dots){d.el.setAttribute('r',5*u);d.el.style.display=d.w/u>14||(u>8&&d.w>14)?'none':''}
+    const u=v.w/s.w;for(const d of dots){d.el.setAttribute('r',5*u);{const on=/sel|good|bad/.test(d.el.getAttribute('class'));d.el.style.display=d.w/u>14||(!on&&(d.w>=85||(u>8&&d.w>14)))?'none':''}}
   }
   const at=(X,Y)=>{const s=size(),u=v.w/s.w;return[v.x+(X-s.l-s.w/2)*u,v.y+(Y-s.t-s.h/2)*u]};
   function fly(to){
@@ -256,7 +257,7 @@ function mapBox(box,onpick){
   const api={
     off(){ro.disconnect();cancelAnimationFrame(raf);box.innerHTML=''},
     region(r){const [x,y,w,h]=M.box[r],s=size();api.mark({});fly({x:x+w/2,y:y+h/2,w:Math.max(w,h*s.w/s.h)*1.05})},
-    mark(o){svg.querySelectorAll('[data-id]').forEach(n=>{n.classList.remove('sel','good','bad');if(o[n.dataset.id])n.classList.add(o[n.dataset.id])})},
+    mark(o){svg.querySelectorAll('[data-id]').forEach(n=>{n.classList.remove('sel','good','bad');if(o[n.dataset.id])n.classList.add(o[n.dataset.id])});draw()},
     done(ids){svg.querySelectorAll('[data-id]').forEach(n=>n.classList.toggle('done',ids.includes(n.dataset.id)))},
     look(ids,least,k=1.5){
       const s=size(),q=s.w/s.h,b=ids.map(i=>M.c[i]).filter(Boolean);if(!b.length)return;
@@ -267,7 +268,7 @@ function mapBox(box,onpick){
   const el=(t,a)=>{const n=document.createElementNS(NS,t);for(const k in a)n.setAttribute(k,a[k]);svg.append(n);return n};
   el('path',{d:M.gray,class:'no'});
   for(const id in M.c)el('path',{d:M.c[id][0],'data-id':id});
-  for(const id in M.c){const [,x,y,w]=M.c[id];if(w<85)dots.push({id,x,y,w,el:el('circle',{cx:x,cy:y,'data-id':id})})}
+  for(const id in M.c){const [,x,y,w]=M.c[id];if(w<200)dots.push({id,x,y,w,el:el('circle',{cx:x,cy:y,'data-id':id})})}
   draw();ro.observe(box);
   return api;
 }
@@ -276,13 +277,20 @@ let cur=null,last=[],done=false;
 function choose(){
   const now=Date.now(), g=gone(), rest=pool().filter(c=>!g.includes(c.id));
   let P=rest.filter(c=>!last.includes(c.id));if(!P.length)P=rest;
-  const seen=P.filter(c=>st.s[key(c)]).sort((a,b)=>st.s[key(a)][1]-st.s[key(b)][1]);
-  const due=seen.filter(c=>st.s[key(c)][1]<=now);
-  if(due.length)return due[0];
-  const weak=seen.filter(c=>st.s[key(c)][0]===0);
-  if(weak.length>=6)return weak[0];
-  const nw=P.filter(c=>!st.s[key(c)]).sort((a,b)=>rank[a.id]-rank[b.id]).slice(0,5);
-  return nw.length?shuf(nw)[0]:seen[0];
+  const any=a=>a[Math.random()*a.length|0], box=c=>st.s[key(c)]?.[0], due=P.filter(c=>st.s[key(c)]?.[1]<=now);
+  if(st.off){
+    // Коло: випадковий порядок; давні помилки іноді повертаються поза чергою.
+    const miss=due.filter(c=>box(c)===0);
+    return miss.length&&Math.random()<.3?any(miss):any(P);
+  }
+  if(due.length)return any(due);
+  const weak=P.filter(c=>box(c)===0);
+  if(weak.length>=6)return any(weak);
+  // Нові: випадково з найближчих 40 (відоміші країни трапляються раніше).
+  const nw=P.filter(c=>!st.s[key(c)]).sort((a,b)=>rank[a.id]-rank[b.id]).slice(0,40);
+  if(nw.length)return any(nw);
+  // Усе повторено завчасно: випадково з половини, яка потребує повторення найближчим часом.
+  return any(P.sort((a,b)=>st.s[key(a)][1]-st.s[key(b)][1]).slice(0,Math.ceil(P.length/2)));
 }
 function options(c){
   const m=S().mode, bad=near(G.twins,c.id), f=m[0]==='f'||m[1]==='f', out=[c];
@@ -308,10 +316,11 @@ function ask(){
     sel=by[id];gm.mark({[id]:'sel'});const b=$('opts').firstChild;b.disabled=false;b.textContent=L.reply};
   if(onmap){gm??=mapBox($('gmap'),pick);gm.done(gone())}
   if(!cur){
-    if(onmap)gm.region(S().reg);else $('cloth').innerHTML=`<div class="cloth"><div class="txt">${pool().length} / ${pool().length}</div></div>`;
+    if(onmap)gm.region(st.zoom?S().reg:'all');else $('cloth').innerHTML=`<div class="cloth"><div class="txt">${pool().length} / ${pool().length}</div></div>`;
     $('ask').textContent=L.end;$('opts').innerHTML=`<button class="wide pri">${L.again}</button>`;$('opts').firstChild.onclick=again;return}
   if(onmap){
-    if(m==='mc'){gm.mark({[cur.id]:'sel'});gm.look([cur.id],(maps.c[cur.id][3]<16?500:900)*G.k,2.6)}else gm.region(G.k<1?S().reg:cur.r)
+    gm.region(!st.zoom?'all':G.k<1?S().reg:cur.r);
+    if(m==='mc'){gm.mark({[cur.id]:'sel'});if(st.zoom)gm.look([cur.id],(maps.c[cur.id][3]<16?500:900)*G.k,2.6)}
   }else
   $('cloth').innerHTML=`<div class="cloth">${m[0]==='f'?flag(cur):`<div class="txt">${face(cur,m[0])}</div>`}</div>`;
   $('ask').textContent=F(T.ask[m],cur.name);
@@ -340,7 +349,7 @@ function ask(){
 }
 function show(ok,btn,mine){
   done=!!btn;const c=cur,x=mine&&mine!==c?mine:null;
-  if(S().mode.includes('m')){gm.mark({...(x?{[x.id]:'bad'}:{}),[c.id]:'good'});gm.look(x?[c.id,x.id]:[c.id],700*G.k)}
+  if(S().mode.includes('m')){gm.mark({...(x?{[x.id]:'bad'}:{}),[c.id]:'good'});if(st.zoom||x)gm.look(x?[c.id,x.id]:[c.id],700*G.k)}
   $('res').innerHTML=flag(c)+`<div>${ok===undefined?'':`<span id="verd" style="color:var(--${ok?'ok':'red'})">${ok?L.yes:L.no}</span>`}<b>${c.name}</b>${c.cap}</div>${c.note?`<p>${c.note}</p>`:''}${x?`<div class="mine">${flag(x)}<div><span>${L.mine}</span><b>${x.name}</b>${x.cap}</div></div>`:''}${btn?`<button id="next" class="pri">${L.next}</button>`:''}`;
   $('res').hidden=false;
   if(btn){$('next').onclick=ask;$('next').focus({preventScroll:true})}
@@ -377,6 +386,7 @@ $('areg').onchange=()=>{am?.region($('areg').value);hint()};
 $('tG').onclick=()=>tab(false);$('tA').onclick=()=>tab(true);$('find').oninput=atlas;
 for(const i of['mode','reg','ans'])$(i).onchange=e=>{S()[i]=e.target.value;last=[];save();stats();ask();scrollTo({top:0,behavior:'smooth'})};
 $('offs').onchange=e=>{st.off=e.target.checked;st.r={};last=[];save();stats();ask()};
+$('zoom').onchange=e=>{st.zoom=e.target.checked;save();if(!done&&S().mode.includes('m'))ask()};
 $('again').onclick=again;
 $('lang').onchange=e=>{st.lang=e.target.value;setLang();setGame(st.game)};
 let offS='';const setOff=()=>{$('off').textContent=L[offS]};
@@ -386,7 +396,7 @@ function setLang(){
   document.querySelectorAll('[data-t]').forEach(e=>e.textContent=L[e.dataset.t]);
   for(const g in GAMES){const N={};if(NAMES[st.lang])for(const s of NAMES[st.lang][g].split('\n')){const [id,...v]=s.split('|');N[id]=v}
     for(const c of GAMES[g].items)[c.name,c.cap,c.note]=N[c.id]||c.uk}
-  $('lang').value=st.lang;$('offs').checked=st.off;if($('off'))$('off').textContent=offS&&L[offS];
+  $('lang').value=st.lang;$('offs').checked=st.off;$('zoom').checked=st.zoom;if($('off'))$('off').textContent=offS&&L[offS];
 }
 function setGame(g){
   T=L.g[g];
