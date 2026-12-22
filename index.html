@@ -81,6 +81,7 @@ nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 #opts .pic.bad:disabled{opacity:.75}
 #opts .wide{grid-column:1/-1}
 #opts .wide:disabled{opacity:1;background:var(--soft);color:var(--mute);border-color:var(--line)}
+#dunno{display:block;width:100%;margin-top:10px;background:transparent;color:var(--mute);font-weight:500}
 .pri{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
 #res{margin-top:14px;background:var(--soft);border-radius:14px;padding:14px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:4px 14px;align-items:center}
 #res .flag{width:84px;box-shadow:0 0 0 1px var(--line)}
@@ -113,6 +114,7 @@ nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 <div class="w q">
 <p id="ask" aria-live="polite"></p>
 <div id="opts"></div>
+<button id="dunno" data-t="dunno" hidden>Не знаю</button>
 <div id="res" hidden></div>
 </div>
 <style>
@@ -309,6 +311,7 @@ function options(c){
 const face=(c,k)=>k==='f'?flag(c):k==='c'?c.name:c.cap;
 function ask(){
   const m=S().mode,onmap=m.includes('m');
+  $('dunno').hidden=true;
   $('sky').hidden=onmap;$('gmap').hidden=!onmap;$('res').hidden=true;
   if(onmap&&!maps){
     $('ask').textContent=L.loading;$('opts').innerHTML='';
@@ -326,6 +329,7 @@ function ask(){
   }else
   $('cloth').innerHTML=`<div class="cloth">${m[0]==='f'?flag(cur):`<div class="txt">${face(cur,m[0])}</div>`}</div>`;
   $('ask').textContent=F(T.ask[m],cur.name);
+  $('dunno').hidden=S().ans==='recall';
   if(S().ans==='recall'){
     $('opts').innerHTML=`<button class="wide pri">${L.show}</button>`;
     $('opts').firstChild.onclick=()=>{
@@ -339,7 +343,7 @@ function ask(){
       show(ok,true,c)};
   }else{
     const o=options(cur),g=gone();
-    $('opts').innerHTML=o.map(c=>`<button class="${m[1]==='f'?'pic':''}"${g.includes(c.id)?' disabled':''}>${face(c,m[1])}</button>`).join('');
+    $('opts').innerHTML=o.map(c=>`<button data-id="${c.id}" class="${m[1]==='f'?'pic':''}"${g.includes(c.id)?' disabled':''}>${face(c,m[1])}</button>`).join('');
     [...$('opts').children].forEach((b,i)=>{
       if(m[1]==='f')b.firstChild.ariaLabel=F(L.opt,i+1);
       b.onclick=()=>{
@@ -349,10 +353,19 @@ function ask(){
       }});
   }
 }
+// «Не знаю»: показуємо відповідь і зараховуємо як помилку.
+$('dunno').onclick=()=>{
+  if(!cur||done)return;grade(false);
+  if(S().mode==='cm')$('opts').innerHTML='';
+  else [...$('opts').children].forEach(b=>{b.disabled=true;if(b.dataset.id===cur.id)b.classList.add('good')});
+  show(null,true);
+};
+// ok: true / false – відповідь гравця, null – «Не знаю», undefined – самоперевірка.
 function show(ok,btn,mine){
+  $('dunno').hidden=true;
   done=!!btn;const c=cur,x=mine&&mine!==c?mine:null;
-  if(S().mode.includes('m')){gm.mark({...(x?{[x.id]:'bad'}:{}),[c.id]:'good'});if(st.zoom||x)gm.look(x?[c.id,x.id]:[c.id],700*G.k)}
-  $('res').innerHTML=flag(c)+`<div>${ok===undefined?'':`<span id="verd" style="color:var(--${ok?'ok':'red'})">${ok?L.yes:L.no}</span>`}<b>${c.name}</b>${c.cap}</div>${c.note?`<p>${c.note}</p>`:''}${x?`<div class="mine">${flag(x)}<div><span>${L.mine}</span><b>${x.name}</b>${x.cap}</div></div>`:''}${btn?`<button id="next" class="pri">${L.next}</button>`:''}`;
+  if(S().mode.includes('m')){gm.mark({...(x?{[x.id]:'bad'}:{}),[c.id]:'good'});if(st.zoom||x||ok===null)gm.look(x?[c.id,x.id]:[c.id],700*G.k)}
+  $('res').innerHTML=flag(c)+`<div>${ok===undefined?'':`<span id="verd" style="color:var(--${ok?'ok':ok===null?'mute':'red'})">${ok?L.yes:ok===null?L.right:L.no}</span>`}<b>${c.name}</b>${c.cap}</div>${c.note?`<p>${c.note}</p>`:''}${x?`<div class="mine">${flag(x)}<div><span>${L.mine}</span><b>${x.name}</b>${x.cap}</div></div>`:''}${btn?`<button id="next" class="pri">${L.next}</button>`:''}`;
   $('res').hidden=false;
   if(btn){$('next').onclick=ask;$('next').focus({preventScroll:true})}
   $('res').scrollIntoView({block:'nearest'});
