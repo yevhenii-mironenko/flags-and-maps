@@ -180,22 +180,20 @@ select{width:100%;padding:0 10px;color:var(--ink)}
 const $=i=>document.getElementById(i);
 // Дві незалежні гри на одному рушії: країни світу і штати США.
 const GAMES={
-  world:{data:DATA,alike:ALIKE,twins:TWINS,famous:FAMOUS,map:'map.json',k:1},
-  us:{data:STATES,alike:ALIKE_US,twins:[],famous:FAMOUS_US,map:'map-us.json',k:.7}
+  world:{data:DATA,alike:ALIKE,twins:TWINS,map:'map.json',k:1},
+  us:{data:STATES,alike:ALIKE_US,twins:[],map:'map-us.json',k:.7}
 };
 for(const g in GAMES){const G=GAMES[g];G.items=[];G.by={};
   for(const r in G.data)G.data[r].split('\n').forEach(s=>{const [id,name,cap,note]=s.split('|');G.items.push(G.by[id]={id,name,cap,note,r,uk:[name,cap,note]})});
   const n={};for(const c of G.items){const f=g==='us'?'us':c.r;c.file=f;c.i=n[f]=(n[f]??-1)+1}
   for(const c of G.items)c.rows=Math.ceil((n[c.file]+1)/10)}
-let G,all,by,rank;
+let G,all,by;
 // L – тексти поточної мови, T – тексти поточної гри цією мовою.
 let L=UI.uk,T=L.g.world;
 const F=(s,...a)=>s.replace(/\{(\d)\}/g,(_,i)=>a[i]);
 const flag=c=>`<div class="flag${c.file==='us'?' us':''}${c.file==='us'&&(c.id==='oh'||c.id==='ri')?' cut':''}" role="img" aria-label="${L.flag}" style="background-image:url(flags-${c.file}.webp);background-position:${c.i%10/9*100}% ${c.rows>1?(c.i/10|0)/(c.rows-1)*100:0}%"></div>`;
 const shuf=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const near=(g,id)=>g.filter(s=>s.split(' ').includes(id)).flatMap(s=>s.split(' ')).filter(x=>x!==id&&by[x]);
-for(const g in GAMES){const G=GAMES[g],fam=G.famous.split(' ');G.rank={};[...fam,...shuf(G.items.map(c=>c.id).filter(x=>!fam.includes(x)))].forEach((x,i)=>G.rank[x]=i)}
-
 // Прогрес: s["режим:країна"] = [рівень 0–5, час наступного показу]
 const KEY='prapory1', MIN=6e4, DAY=864e5, GAP=[MIN,10*MIN,DAY,3*DAY,7*DAY,21*DAY];
 const one=()=>({mode:'fc',reg:'all',ans:'pick'});
@@ -283,11 +281,10 @@ function choose(){
     const miss=due.filter(c=>box(c)===0);
     return miss.length&&Math.random()<.3?any(miss):any(P);
   }
-  if(due.length)return any(due);
-  const weak=P.filter(c=>box(c)===0);
-  if(weak.length>=6)return any(weak);
-  // Нові: випадково з найближчих 40 (відоміші країни трапляються раніше).
-  const nw=P.filter(c=>!st.s[key(c)]).sort((a,b)=>rank[a.id]-rank[b.id]).slice(0,40);
+  // Нові – рівномірно з усього регіону; питання, які час повторити, чергуються з ними навпіл.
+  const nw=P.filter(c=>!st.s[key(c)]), weak=P.filter(c=>box(c)===0);
+  if(due.length&&(!nw.length||Math.random()<.5))return any(due);
+  if(weak.length>=10)return any(weak);
   if(nw.length)return any(nw);
   // Усе повторено завчасно: випадково з половини, яка потребує повторення найближчим часом.
   return any(P.sort((a,b)=>st.s[key(a)][1]-st.s[key(b)][1]).slice(0,Math.ceil(P.length/2)));
@@ -400,7 +397,7 @@ function setLang(){
 }
 function setGame(g){
   T=L.g[g];
-  G=GAMES[g];st.game=g;all=G.items;by=G.by;rank=G.rank;maps=G.maps||null;
+  G=GAMES[g];st.game=g;all=G.items;by=G.by;maps=G.maps||null;
   document.body.classList.toggle('usa',g==='us');
   gm?.off();am?.off();gm=am=sel=null;last=[];
   $('gW').ariaPressed=g==='world';$('gU').ariaPressed=g==='us';

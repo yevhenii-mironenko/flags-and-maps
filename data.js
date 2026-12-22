@@ -202,6 +202,4 @@ vu|Вануату|Порт-Віла`
 const ALIKE = ['ie ci it','nl lu hr py ru','si sk ru rs','au nz fj tv','no is dk fi se','ro md ad td','sn ml gn cm','co ec ve','ni sv hn gt ar','iq eg sy ye sd','jo ps kw ae sd','pl mc id sg mt','qa bh','in ne','bd jp pw','be de','bg hu ir tj','lv at pe','bo gh et lt','cu bz sa tn tr','za ke ss mw','us lr my','tr tn dz pk mv','cg cm bj gw','cn vn','ch dk ge to','gb au nz','fr nl lu','ee bw','ga rw sl uz','lc bs bb','tt ag kn','kz pw ua','mr sa pk','st gw gh tg','gr uy','om mg by','la th cr kp','ba xk nr mh','fm so nr'];
 // Пари, які на екрані не розрізнити: разом у варіантах не з'являються.
 const TWINS = ['ro td','id mc'];
-// Найвідоміші країни йдуть першими серед нових.
-const FAMOUS = 'ua pl de fr it es gb us ca jp cn br in tr gr se ch au ar mx no fi pt at cz nl be kr eg za il ie dk hu ro ge az md lt lv ee sk hr bg ru by kz cu co cl pe sa ae th vn id nz ma tn ng ke et is rs si al me mk ba am ir iq sy lb jo pk';
 if (typeof module !== 'undefined') module.exports = { DATA };

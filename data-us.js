@@ -52,5 +52,4 @@ wa|Вашингтон|Олімпія|Не плутати зі столицею �
 wy|Вайомінг|Шаєнн`
 };
 const ALIKE_US = ['ct id in ks ky la me mi mt ne nv nh ny nd or pa sd vt va wi ok','al fl','ar tn ms','nc tx ga oh','ma il ri ca wv','co az nm md','ia mo tx','mn ak sc','de nj','wa va ky','ut mn ms','hi ga tx','wy mt ok'];
-const FAMOUS_US = 'ca ny tx fl wa il ma nv hi ak ga co az pa nj oh mi';
 if (typeof module !== 'undefined') module.exports = { STATES };
