@@ -213,9 +213,10 @@ const pool=()=>all.filter(c=>S().reg==='all'||c.r===S().reg);
 let maps=null;
 const loadMap=g=>g.ready??=fetch(g.map).then(r=>r.json()).then(L=>{g.maps={...L[0],...L[1],c:Object.fromEntries(L.slice(2).map(o=>[o.id,o.v]))};if(g===G)maps=g.maps}).catch(e=>{g.ready=null;throw e});
 const NS='http://www.w3.org/2000/svg';
-function mapBox(box,onpick){
+// off(id) – чи вимкнено країну; onoff – дотик до вимкненої.
+function mapBox(box,onpick,off=()=>false,onoff=()=>{}){
   box.innerHTML='<svg role="img" ></svg><div class="zoom"><button>+</button><button>−</button></div>';
-  const svg=box.firstChild,pt=new Map;const M=maps,W=M.w||5000;let v={x:W/2,y:M.h/2,w:1e9},dots=[],moved=0,grab=null,raf=0;
+  const svg=box.firstChild,pt=new Map;const M=maps,W=M.w||5000;let v={x:W/2,y:M.h/2,w:1e9},dots=[],moved=0,from=null,grab=null,raf=0;
   const size=()=>{const b=svg.getBoundingClientRect();return{l:b.left,t:b.top,w:b.width||1,h:b.height||1}};
   const full=()=>{const s=size();return Math.max(W,M.h*s.w/s.h)};
   function draw(){
@@ -238,16 +239,20 @@ function mapBox(box,onpick){
   }
   function zoom(k,X,Y){cancelAnimationFrame(raf);const a=at(X,Y);v.w=Math.min(full(),Math.max(22,v.w*k));const b=at(X,Y);v.x+=a[0]-b[0];v.y+=a[1]-b[1];draw()}
   const mid=()=>{const p=[...pt.values()],n=p.length;return{x:p.reduce((s,a)=>s+a[0],0)/n,y:p.reduce((s,a)=>s+a[1],0)/n,d:n>1?Math.hypot(p[0][0]-p[1][0],p[0][1]-p[1][1]):0}};
-  svg.onpointerdown=e=>{cancelAnimationFrame(raf);try{svg.setPointerCapture(e.pointerId)}catch{}if(!pt.size)moved=0;pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size>1)moved=99;grab=mid()};
+  svg.onpointerdown=e=>{cancelAnimationFrame(raf);try{svg.setPointerCapture(e.pointerId)}catch{}
+    if(e.isPrimary)pt.clear(); // попередній дотик міг загубитися без pointerup
+    if(!pt.size)moved=0;pt.set(e.pointerId,[e.clientX,e.clientY]);if(pt.size>1)moved=99;from=grab=mid()};
+  svg.onlostpointercapture=e=>pt.delete(e.pointerId);
   svg.onpointermove=e=>{if(!pt.has(e.pointerId))return;pt.set(e.pointerId,[e.clientX,e.clientY]);const m=mid(),u=v.w/size().w;
-    moved+=Math.hypot(m.x-grab.x,m.y-grab.y);if(moved>8){v.x-=(m.x-grab.x)*u;v.y-=(m.y-grab.y)*u;if(m.d&&grab.d)zoom(grab.d/m.d,m.x,m.y);else draw()}grab=m};
+    // Відстань від початку, а не сума рухів: палець завжди трохи тремтить.
+    moved=Math.max(moved,Math.hypot(m.x-from.x,m.y-from.y));if(moved>10){v.x-=(m.x-grab.x)*u;v.y-=(m.y-grab.y)*u;if(m.d&&grab.d)zoom(grab.d/m.d,m.x,m.y);else draw()}grab=m};
   svg.onpointerup=svg.onpointercancel=e=>{if(!pt.delete(e.pointerId))return;if(pt.size){grab=mid();return}
-    if(e.type==='pointerup'&&moved<=8){
+    if(e.type==='pointerup'&&moved<=10){
       const [x,y]=at(e.clientX,e.clientY),u=v.w/size().w;
-      const d=dots.filter(d=>d.el.style.display!=='none').map(d=>({id:d.id,r:Math.hypot(d.x-x,d.y-y)/u})).sort((a,b)=>a.r-b.r)[0];
-      const under=document.elementFromPoint(e.clientX,e.clientY)?.dataset?.id;
+      const d=dots.filter(d=>d.el.style.display!=='none'&&!off(d.id)).map(d=>({id:d.id,r:Math.hypot(d.x-x,d.y-y)/u})).sort((a,b)=>a.r-b.r)[0];
+      const hits=document.elementsFromPoint(e.clientX,e.clientY).map(n=>svg.contains(n)&&n.dataset.id).filter(Boolean),under=hits.find(i=>!off(i));
       const id=d&&d.r<(under?7:16)?d.id:under;
-      if(id)onpick(id)}};
+      if(id)onpick(id);else if(hits[0])onoff(hits[0])}};
   svg.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
   const step=k=>{const s=size();zoom(k,s.l+s.w/2,s.t+s.h/2)};
   const [zi,zo]=box.querySelectorAll('.zoom button');svg.ariaLabel=L.map;zi.ariaLabel=L.zin;zo.ariaLabel=L.zout;zi.onclick=()=>step(.6);zo.onclick=()=>step(1/.6);
@@ -309,9 +314,9 @@ function ask(){
     $('ask').textContent=L.loading;$('opts').innerHTML='';
     const g=G;loadMap(G).then(()=>{if(g===G&&S().mode===m)ask()},()=>{if(g===G)$('ask').textContent=L.mapfail});return}
   cur=choose();done=false;sel=null;
-  const pick=id=>{if(!cur||S().mode!=='cm'||S().ans!=='pick'||done||gone().includes(id))return;
+  const pick=id=>{if(!cur||S().mode!=='cm'||S().ans!=='pick'||done)return;
     sel=by[id];gm.mark({[id]:'sel'});const b=$('opts').firstChild;b.disabled=false;b.textContent=L.reply};
-  if(onmap){gm??=mapBox($('gmap'),pick);gm.done(gone())}
+  if(onmap){gm??=mapBox($('gmap'),pick,id=>gone().includes(id),id=>{if(cur&&!sel&&!done&&S().mode==='cm'&&S().ans==='pick')$('opts').firstChild.textContent=F(L.already,by[id].name)});gm.done(gone())}
   if(!cur){
     if(onmap)gm.region(st.zoom?S().reg:'all');else $('cloth').innerHTML=`<div class="cloth"><div class="txt">${pool().length} / ${pool().length}</div></div>`;
     $('ask').textContent=L.end;$('opts').innerHTML=`<button class="wide pri">${L.again}</button>`;$('opts').firstChild.onclick=again;return}
