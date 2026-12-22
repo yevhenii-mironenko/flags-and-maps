@@ -1,5 +1,5 @@
 // Після будь-якої зміни файлів збільште номер версії, інакше телефон показуватиме стару копію.
-const V = 'prapory-9';
+const V = 'prapory-10';
 const FILES = [
  "./",
  "data.js",
@@ -9,9 +9,9 @@ const FILES = [
  "flags-us.webp",
  "map.json",
  "manifest.webmanifest",
- "icon-180.png",
- "icon-192.png",
- "icon-512.png",
+ "app-180.png",
+ "app-192.png",
+ "app-512.png",
  "flags-africa.webp",
  "flags-america.webp",
  "flags-asia.webp",
