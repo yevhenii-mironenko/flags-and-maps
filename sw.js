@@ -1,9 +1,10 @@
 // Після будь-якої зміни файлів збільште номер версії, інакше телефон показуватиме стару копію.
-const V = 'prapory-3';
+const V = 'prapory-4';
 const FILES = [
  "./",
  "data.js",
  "data-us.js",
+ "i18n.js",
  "map-us.json",
  "flags-us.webp",
  "map.json",
@@ -16,6 +17,7 @@ const FILES = [
  "flags-asia.webp",
  "flags-europe.webp",
  "flags-oceania.webp",
+ "fonts/unbounded-latin-ext-600-normal.woff2",
  "fonts/golos-text-cyrillic-400-normal.woff2",
  "fonts/golos-text-cyrillic-500-normal.woff2",
  "fonts/golos-text-cyrillic-600-normal.woff2",

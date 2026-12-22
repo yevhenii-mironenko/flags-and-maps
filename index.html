@@ -13,17 +13,20 @@
 <meta name="theme-color" content="#12304f" media="(prefers-color-scheme: dark)">
 <style>
 @font-face{font-family:"Golos Text";font-weight:400;font-display:swap;src:url(fonts/golos-text-cyrillic-400-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Golos Text";font-weight:400;font-display:swap;src:url(fonts/golos-text-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193,U+2212}
+@font-face{font-family:"Golos Text";font-weight:400;font-display:swap;src:url(fonts/golos-text-latin-400-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2190-2193,U+2212}
 @font-face{font-family:"Golos Text";font-weight:500;font-display:swap;src:url(fonts/golos-text-cyrillic-500-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Golos Text";font-weight:500;font-display:swap;src:url(fonts/golos-text-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193,U+2212}
+@font-face{font-family:"Golos Text";font-weight:500;font-display:swap;src:url(fonts/golos-text-latin-500-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2190-2193,U+2212}
 @font-face{font-family:"Golos Text";font-weight:600;font-display:swap;src:url(fonts/golos-text-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Golos Text";font-weight:600;font-display:swap;src:url(fonts/golos-text-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193,U+2212}
+@font-face{font-family:"Golos Text";font-weight:600;font-display:swap;src:url(fonts/golos-text-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2190-2193,U+2212}
 @font-face{font-family:"Unbounded";font-weight:600;font-display:swap;src:url(fonts/unbounded-cyrillic-600-normal.woff2) format("woff2");unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
-@font-face{font-family:"Unbounded";font-weight:600;font-display:swap;src:url(fonts/unbounded-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+2000-206F,U+2190-2193,U+2212}
-:root{color-scheme:light dark;--sky:light-dark(#8ed3f4,#12304f);--sky2:light-dark(#d9f1fb,#24557c);--hill:light-dark(#1f5fae,#0c2038);--hill2:light-dark(#4a8fd6,#173a60);--bg:light-dark(#fff,#0b1725);--ink:light-dark(#0c2340,#eef5fb);--soft:light-dark(#edf4fa,#18293c);--mute:light-dark(#4c6178,#a9bdd0);--red:light-dark(#d4213d,#ff6b7d);--ok:light-dark(#0b7a4b,#5fd6a0);--line:light-dark(#b9cbdb,#38506a);--sea:light-dark(#a9dcf3,#0f2a45);--land:light-dark(#fffdf4,#4d6d8c);--off:light-dark(#d5dcdf,#2c4359);--pick:light-dark(#f0a800,#ffc93c)}
+@font-face{font-family:"Unbounded";font-weight:600;font-display:swap;src:url(fonts/unbounded-latin-600-normal.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+2000-206F,U+2190-2193,U+2212}
+@font-face{font-family:"Unbounded";font-weight:600;font-display:swap;src:url(fonts/unbounded-latin-ext-600-normal.woff2) format("woff2");unicode-range:U+0100-0130,U+0132-024F,U+1E00-1EFF}
+:root{color-scheme:light dark;--sky:light-dark(#8ed3f4,#12304f);--sky2:light-dark(#d9f1fb,#24557c);--hill:light-dark(#1f5fae,#0c2038);--hill2:light-dark(#4a8fd6,#173a60);--bg:light-dark(#fff,#0b1725);--ink:light-dark(#0c2340,#eef5fb);--soft:light-dark(#edf4fa,#18293c);--mute:light-dark(#4c6178,#a9bdd0);--red:light-dark(#d4213d,#ff6b7d);--ok:light-dark(#0b7a4b,#5fd6a0);--line:light-dark(#b9cbdb,#38506a);--sea:light-dark(#a9dcf3,#0f2a45);--land:light-dark(#fffdf4,#4d6d8c);--off:light-dark(#d5dcdf,#2c4359);--done:light-dark(#9fd3b8,#2f6e58);--pick:light-dark(#f0a800,#ffc93c)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+/* У Golos Text зламана літера ğ, тому для турецької – системний шрифт. */
+:lang(tr) body{font-family:system-ui,sans-serif}
 h1,h2{font-family:Unbounded,"Golos Text",sans-serif;font-weight:600;line-height:1.15;margin:0}
 button,select,input{font:inherit;color:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg)}
 button{cursor:pointer;padding:8px 16px}
@@ -39,7 +42,7 @@ button{cursor:pointer;padding:8px 16px}
 <style>
 .top{background:var(--sky)}
 .top .w{display:flex;align-items:center;justify-content:space-between;gap:10px;padding-block:10px;flex-wrap:wrap}
-h1{font-size:19px}
+h1{font-size:17px;flex:1 1 120px}
 nav{display:flex;gap:6px}
 .pickg{flex:1 0 100%;display:grid;grid-template-columns:1fr 1fr;background:var(--sky2);border-radius:12px;padding:3px}
 .pickg button{border-color:transparent;background:transparent;font-weight:600;padding:6px}
@@ -47,9 +50,9 @@ nav{display:flex;gap:6px}
 nav button{border-color:transparent;background:transparent;font-weight:600}
 nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 </style>
-<header class="top"><div class="w"><h1>Прапори і столиці</h1>
-<nav><button id="tG" aria-pressed="true">Гра</button><button id="tA" aria-pressed="false">Атлас</button></nav>
-<div class="pickg"><button id="gW" aria-pressed="true">Країни світу</button><button id="gU" aria-pressed="false">Штати США</button></div></div></header>
+<header class="top"><div class="w"><h1 data-t="title">Прапори і столиці</h1>
+<nav><button id="tG" aria-pressed="true" data-t="play">Гра</button><button id="tA" aria-pressed="false" data-t="atlas">Атлас</button></nav>
+<div class="pickg"><button id="gW" aria-pressed="true" data-t="world">Країни світу</button><button id="gU" aria-pressed="false" data-t="us">Штати США</button></div></div></header>
 
 <main id="game">
 <style>
@@ -95,6 +98,7 @@ nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .map path{fill:var(--land);stroke:var(--sea);stroke-width:.8px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .map path.no{fill:var(--off)}
 .map circle{fill:var(--land);stroke:var(--ink);stroke-width:1.4px;vector-effect:non-scaling-stroke}
+.map path.done,.map circle.done{fill:var(--done)}
 .map path.sel,.map circle.sel{fill:var(--pick)}
 .map path.good,.map circle.good{fill:var(--ok)}
 .map path.bad,.map circle.bad{fill:var(--red)}
@@ -117,23 +121,31 @@ nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 label{font-size:14px;color:var(--mute);display:grid;gap:4px}
 select{width:100%;padding:0 10px;color:var(--ink)}
+.tog{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;margin-top:18px;cursor:pointer}
+.tog input{width:26px;height:26px;min-height:0;margin:0;accent-color:var(--ok)}
+.tog b{display:block;font-size:16px;font-weight:600;color:var(--ink)}
+#rnd{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-top:12px}
+#rnd button{font-size:15px}
 .bar{display:flex;height:16px;border-radius:8px;overflow:hidden;background:var(--line);margin:22px 0 8px}
 .bar i{background:var(--ok)}.bar i+i{background:var(--hill2)}
 .set p{margin:4px 0;font-size:15px;color:var(--mute)}
 #wipe{margin-top:12px;font-size:15px}
 </style>
 <section class="set"><div class="w">
-<h2>Що вчити</h2>
+<h2 data-t="setup">Налаштування</h2>
 <div class="row">
-<label>Питання<select id="mode"><option value="fc">Прапор → країна</option><option value="cf">Країна → прапор</option><option value="cs">Країна → столиця</option><option value="sc">Столиця → країна</option><option value="fs">Прапор → столиця</option><option value="mc">Місце на карті → країна</option><option value="cm">Країна → місце на карті</option></select></label>
-<label>Регіон<select id="reg"><option value="all">Увесь світ</option><option value="europe">Європа</option><option value="asia">Азія</option><option value="africa">Африка</option><option value="america">Америка</option><option value="oceania">Океанія</option></select></label>
-<label>Відповідь<select id="ans"><option value="pick">Обрати з чотирьох</option><option value="recall">Пригадати самостійно</option></select></label>
+<label><span data-t="q">Питання</span><select id="mode"></select></label>
+<label><span data-t="region">Регіон</span><select id="reg"></select></label>
+<label><span data-t="answer">Відповідь</span><select id="ans"><option value="pick" data-t="pick">Обрати з чотирьох</option><option value="recall" data-t="recall">Пригадати самостійно</option></select></label>
+<label><span>Мова / Language / Dil</span><select id="lang"><option value="uk" lang="uk">Українська</option><option value="en" lang="en">English</option><option value="tr" lang="tr">Türkçe</option></select></label>
 </div>
+<label class="tog"><input type="checkbox" id="offs"><span><b data-t="offs">Вимикати вгадані</b><span data-t="offsHint"></span></span></label>
+<div id="rnd" hidden><p id="round"></p><button id="again" data-t="again">Почати коло знову</button></div>
 <div class="bar" id="bar" aria-hidden="true"></div>
 <p id="stat"></p><p id="day"></p>
-<p>Помилка повертається за хвилину, правильна відповідь – через дедалі довший проміжок: 10 хвилин, день, 3 дні, тиждень, 3 тижні. Прогрес зберігається на цьому пристрої.</p>
+<p data-t="info"></p>
 <p id="off"></p>
-<button id="wipe">Скинути прогрес</button>
+<button id="wipe" data-t="wipe">Скинути прогрес</button>
 </div></section>
 </main>
 
@@ -152,35 +164,33 @@ select{width:100%;padding:0 10px;color:var(--ink)}
 .grid span{color:var(--mute);font-size:15px}
 #list{padding-bottom:40px}
 </style>
-<div class="w" style="padding-top:16px"><div class="amap"><label>Карта<select id="areg"><option value="all">Увесь світ</option><option value="europe">Європа</option><option value="asia">Азія</option><option value="africa">Африка</option><option value="america">Америка</option><option value="oceania">Океанія</option></select></label>
-<div class="map" id="amap"></div><div id="acap" aria-live="polite">Торкніться країни, щоб побачити її назву.</div></div>
-<input id="find" type="search" placeholder="Країна або столиця" aria-label="Пошук країни або столиці">
+<div class="w" style="padding-top:16px"><div class="amap"><label><span data-t="map">Карта</span><select id="areg"></select></label>
+<div class="map" id="amap"></div><div id="acap" aria-live="polite"></div></div>
+<input id="find" type="search">
 <div id="list"></div>
-<p id="foot" style="color:var(--mute);font-size:15px;padding-bottom:30px">Перелік: 193 держави – члени ООН, а також Ватикан і Палестина. Прапори зведено до пропорції 4:3. Зображення: flag-icons (ліцензія MIT). Карта: Natural Earth, кордони за українською позицією; сірі території до переліку не входять.</p></div>
+<p id="foot" style="color:var(--mute);font-size:15px;padding-bottom:30px"></p></div>
 </main>
 
 <script src="data.js"></script>
 <script src="data-us.js"></script>
+<script src="i18n.js"></script>
 <script>
 {
 const $=i=>document.getElementById(i);
 // Дві незалежні гри на одному рушії: країни світу і штати США.
 const GAMES={
-  world:{data:DATA,alike:ALIKE,twins:TWINS,famous:FAMOUS,map:'map.json',k:1,
-    reg:{europe:'Європа',asia:'Азія',africa:'Африка',america:'Америка',oceania:'Океанія'},all:'Увесь світ',
-    one:'Країна',of:'країни',ask:{cf:'Який прапор у цієї країни?',sc:'Столиця якої країни?',fs:'Яка столиця цієї країни?',mc:'Яку країну виділено?'},
-    foot:$('foot').textContent},
-  us:{data:STATES,alike:ALIKE_US,twins:[],famous:FAMOUS_US,map:'map-us.json',k:.7,
-    reg:{northeast:'Північний схід',midwest:'Середній Захід',south:'Південь',west:'Захід'},all:'Усі штати',
-    one:'Штат',of:'штату',ask:{cf:'Який прапор у цього штату?',sc:'Столиця якого штату?',fs:'Яка столиця цього штату?',mc:'Який штат виділено?'},
-    foot:'Перелік: 50 штатів. Округ Колумбія не є штатом, тому на карті він сірий. Аляску й Гаваї показано врізками. Прапори зведено до пропорції 3:2, окрім Огайо та Род-Айленду. Прапори: Вікісховище, суспільне надбання. Карта: Бюро перепису населення США.'}
+  world:{data:DATA,alike:ALIKE,twins:TWINS,famous:FAMOUS,map:'map.json',k:1},
+  us:{data:STATES,alike:ALIKE_US,twins:[],famous:FAMOUS_US,map:'map-us.json',k:.7}
 };
 for(const g in GAMES){const G=GAMES[g];G.items=[];G.by={};
-  for(const r in G.data)G.data[r].split('\n').forEach(s=>{const [id,name,cap,note]=s.split('|');G.items.push(G.by[id]={id,name,cap,note,r})});
+  for(const r in G.data)G.data[r].split('\n').forEach(s=>{const [id,name,cap,note]=s.split('|');G.items.push(G.by[id]={id,name,cap,note,r,uk:[name,cap,note]})});
   const n={};for(const c of G.items){const f=g==='us'?'us':c.r;c.file=f;c.i=n[f]=(n[f]??-1)+1}
   for(const c of G.items)c.rows=Math.ceil((n[c.file]+1)/10)}
 let G,all,by,rank;
-const flag=c=>`<div class="flag${c.file==='us'?' us':''}${c.file==='us'&&(c.id==='oh'||c.id==='ri')?' cut':''}" role="img" aria-label="Прапор" style="background-image:url(flags-${c.file}.webp);background-position:${c.i%10/9*100}% ${c.rows>1?(c.i/10|0)/(c.rows-1)*100:0}%"></div>`;
+// L – тексти поточної мови, T – тексти поточної гри цією мовою.
+let L=UI.uk,T=L.g.world;
+const F=(s,...a)=>s.replace(/\{(\d)\}/g,(_,i)=>a[i]);
+const flag=c=>`<div class="flag${c.file==='us'?' us':''}${c.file==='us'&&(c.id==='oh'||c.id==='ri')?' cut':''}" role="img" aria-label="${L.flag}" style="background-image:url(flags-${c.file}.webp);background-position:${c.i%10/9*100}% ${c.rows>1?(c.i/10|0)/(c.rows-1)*100:0}%"></div>`;
 const shuf=a=>{for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const near=(g,id)=>g.filter(s=>s.split(' ').includes(id)).flatMap(s=>s.split(' ')).filter(x=>x!==id&&by[x]);
 for(const g in GAMES){const G=GAMES[g],fam=G.famous.split(' ');G.rank={};[...fam,...shuf(G.items.map(c=>c.id).filter(x=>!fam.includes(x)))].forEach((x,i)=>G.rank[x]=i)}
@@ -188,13 +198,16 @@ for(const g in GAMES){const G=GAMES[g],fam=G.famous.split(' ');G.rank={};[...fam
 // Прогрес: s["режим:країна"] = [рівень 0–5, час наступного показу]
 const KEY='prapory1', MIN=6e4, DAY=864e5, GAP=[MIN,10*MIN,DAY,3*DAY,7*DAY,21*DAY];
 const one=()=>({mode:'fc',reg:'all',ans:'pick'});
-const fresh=()=>({s:{},game:'world',set:one(),setUs:one(),day:{d:'',n:0,ok:0}});
+const fresh=()=>({s:{},game:'world',set:one(),setUs:one(),day:{d:'',n:0,ok:0},lang:'uk',off:false,r:{}});
 let st=fresh();
 const load=h=>{let o=h&&h.st;if(!o)try{o=JSON.parse(localStorage.getItem(KEY))}catch{}if(o&&o.s)st={...fresh(),...o}};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch{}};
 const S=()=>st.game==='us'?st.setUs:st.set;
 const today=()=>new Date().toDateString();
 const key=c=>(st.game==='us'?'us:':'')+S().mode+':'+c.id;
+// Коло: r["режим"] = коди вже вгаданого; діє, коли ввімкнено «Вимикати вгадані».
+const rk=()=>(st.game==='us'?'us:':'')+S().mode;
+const gone=()=>st.off?st.r[rk()]||[]:[];
 const pool=()=>all.filter(c=>S().reg==='all'||c.r===S().reg);
 
 // Карта світу (проєкція Міллера); камера підлітає до регіону, далі рух і масштаб вільні.
@@ -202,7 +215,7 @@ let maps=null;
 const loadMap=g=>g.ready??=fetch(g.map).then(r=>r.json()).then(L=>{g.maps={...L[0],...L[1],c:Object.fromEntries(L.slice(2).map(o=>[o.id,o.v]))};if(g===G)maps=g.maps}).catch(e=>{g.ready=null;throw e});
 const NS='http://www.w3.org/2000/svg';
 function mapBox(box,onpick){
-  box.innerHTML='<svg role="img" aria-label="Карта"></svg><div class="zoom"><button aria-label="Наблизити">+</button><button aria-label="Віддалити">−</button></div>';
+  box.innerHTML='<svg role="img" ></svg><div class="zoom"><button>+</button><button>−</button></div>';
   const svg=box.firstChild,pt=new Map;const M=maps,W=M.w||5000;let v={x:W/2,y:M.h/2,w:1e9},dots=[],moved=0,grab=null,raf=0;
   const size=()=>{const b=svg.getBoundingClientRect();return{l:b.left,t:b.top,w:b.width||1,h:b.height||1}};
   const full=()=>{const s=size();return Math.max(W,M.h*s.w/s.h)};
@@ -238,12 +251,13 @@ function mapBox(box,onpick){
       if(id)onpick(id)}};
   svg.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(e.deltaY*.0015),e.clientX,e.clientY)},{passive:false});
   const step=k=>{const s=size();zoom(k,s.l+s.w/2,s.t+s.h/2)};
-  const [zi,zo]=box.querySelectorAll('.zoom button');zi.onclick=()=>step(.6);zo.onclick=()=>step(1/.6);
+  const [zi,zo]=box.querySelectorAll('.zoom button');svg.ariaLabel=L.map;zi.ariaLabel=L.zin;zo.ariaLabel=L.zout;zi.onclick=()=>step(.6);zo.onclick=()=>step(1/.6);
   const ro=new ResizeObserver(draw);
   const api={
     off(){ro.disconnect();cancelAnimationFrame(raf);box.innerHTML=''},
     region(r){const [x,y,w,h]=M.box[r],s=size();api.mark({});fly({x:x+w/2,y:y+h/2,w:Math.max(w,h*s.w/s.h)*1.05})},
     mark(o){svg.querySelectorAll('[data-id]').forEach(n=>{n.classList.remove('sel','good','bad');if(o[n.dataset.id])n.classList.add(o[n.dataset.id])})},
+    done(ids){svg.querySelectorAll('[data-id]').forEach(n=>n.classList.toggle('done',ids.includes(n.dataset.id)))},
     look(ids,least,k=1.5){
       const s=size(),q=s.w/s.h,b=ids.map(i=>M.c[i]).filter(Boolean);if(!b.length)return;
       const x0=Math.min(...b.map(c=>c[1]-c[3]/2)),x1=Math.max(...b.map(c=>c[1]+c[3]/2)),y0=Math.min(...b.map(c=>c[2]-c[3]/2)),y1=Math.max(...b.map(c=>c[2]+c[3]/2));
@@ -260,7 +274,8 @@ function mapBox(box,onpick){
 let gm=null,am=null,sel=null;
 let cur=null,last=[],done=false;
 function choose(){
-  const now=Date.now(), P=pool().filter(c=>!last.includes(c.id));
+  const now=Date.now(), g=gone(), rest=pool().filter(c=>!g.includes(c.id));
+  let P=rest.filter(c=>!last.includes(c.id));if(!P.length)P=rest;
   const seen=P.filter(c=>st.s[key(c)]).sort((a,b)=>st.s[key(a)][1]-st.s[key(b)][1]);
   const due=seen.filter(c=>st.s[key(c)][1]<=now);
   if(due.length)return due[0];
@@ -271,56 +286,62 @@ function choose(){
 }
 function options(c){
   const m=S().mode, bad=near(G.twins,c.id), f=m[0]==='f'||m[1]==='f', out=[c];
-  const add=(L,max)=>{for(const x of shuf([...L])){if(out.length>=max)return;if(!out.includes(x)&&!(f&&bad.includes(x.id)))out.push(x)}};
+  const g=gone();let fine=()=>true;
+  const add=(L,max)=>{for(const x of shuf([...L])){if(out.length>=max)return;if(fine(x)&&!out.includes(x)&&!(f&&bad.includes(x.id)))out.push(x)}};
+  // Спершу беремо ще не вгадані; вгадані (вимкнені) – лише коли інших бракує.
+  for(const only of g.length?[true,false]:[false]){fine=x=>!only||!g.includes(x.id);
   if(m==='mc'&&maps){const C=maps.c,o=C[c.id];
     add(all.filter(x=>(G.k<1||x.r===c.r)&&x!==c&&C[x.id]).sort((a,b)=>Math.hypot(C[a.id][1]-o[1],C[a.id][2]-o[2])-Math.hypot(C[b.id][1]-o[1],C[b.id][2]-o[2])).slice(0,6),4)}
   if(f)add(near(G.alike,c.id).map(x=>by[x]),3);
-  add(all.filter(x=>x.r===c.r),4);
+  add(all.filter(x=>x.r===c.r),4)}
   return shuf(out);
 }
-const ASK={fc:'Чий це прапор?',cs:'Яка столиця?'};
 const face=(c,k)=>k==='f'?flag(c):k==='c'?c.name:c.cap;
 function ask(){
   const m=S().mode,onmap=m.includes('m');
   $('sky').hidden=onmap;$('gmap').hidden=!onmap;$('res').hidden=true;
   if(onmap&&!maps){
-    $('ask').textContent='Завантаження карти…';$('opts').innerHTML='';
-    const g=G;loadMap(G).then(()=>{if(g===G&&S().mode===m)ask()},()=>{if(g===G)$('ask').textContent='Карту не вдалося завантажити. Оновіть сторінку.'});return}
+    $('ask').textContent=L.loading;$('opts').innerHTML='';
+    const g=G;loadMap(G).then(()=>{if(g===G&&S().mode===m)ask()},()=>{if(g===G)$('ask').textContent=L.mapfail});return}
   cur=choose();done=false;sel=null;
+  const pick=id=>{if(!cur||S().mode!=='cm'||S().ans!=='pick'||done||gone().includes(id))return;
+    sel=by[id];gm.mark({[id]:'sel'});const b=$('opts').firstChild;b.disabled=false;b.textContent=L.reply};
+  if(onmap){gm??=mapBox($('gmap'),pick);gm.done(gone())}
+  if(!cur){
+    if(onmap)gm.region(S().reg);else $('cloth').innerHTML=`<div class="cloth"><div class="txt">${pool().length} / ${pool().length}</div></div>`;
+    $('ask').textContent=L.end;$('opts').innerHTML=`<button class="wide pri">${L.again}</button>`;$('opts').firstChild.onclick=again;return}
   if(onmap){
-    gm??=mapBox($('gmap'),id=>{if(S().mode!=='cm'||S().ans!=='pick'||done)return;
-      sel=by[id];gm.mark({[id]:'sel'});const b=$('opts').firstChild;b.disabled=false;b.textContent='Відповісти'});
     if(m==='mc'){gm.mark({[cur.id]:'sel'});gm.look([cur.id],(maps.c[cur.id][3]<16?500:900)*G.k,2.6)}else gm.region(G.k<1?S().reg:cur.r)
   }else
   $('cloth').innerHTML=`<div class="cloth">${m[0]==='f'?flag(cur):`<div class="txt">${face(cur,m[0])}</div>`}</div>`;
-  $('ask').textContent=m==='cm'?'Знайдіть на карті: '+cur.name:G.ask[m]||ASK[m];
+  $('ask').textContent=F(T.ask[m],cur.name);
   if(S().ans==='recall'){
-    $('opts').innerHTML='<button class="wide pri">Показати відповідь</button>';
+    $('opts').innerHTML=`<button class="wide pri">${L.show}</button>`;
     $('opts').firstChild.onclick=()=>{
-      show('');
-      $('opts').innerHTML='<button>Не згадав</button><button class="pri">Згадав</button>';
+      show();
+      $('opts').innerHTML=`<button>${L.forgot}</button><button class="pri">${L.knew}</button>`;
       [...$('opts').children].forEach((b,i)=>b.onclick=()=>{grade(!!i);ask()});
     };
   }else if(m==='cm'){
-    $('opts').innerHTML='<button class="wide pri" disabled>Торкніться '+G.of+' на карті</button>';
+    $('opts').innerHTML=`<button class="wide pri" disabled>${T.tap}</button>`;
     $('opts').firstChild.onclick=()=>{const c=sel,ok=c===cur;grade(ok);$('opts').innerHTML='';
-      show(ok?'Правильно':'Ні',true,c)};
+      show(ok,true,c)};
   }else{
-    const o=options(cur);
-    $('opts').innerHTML=o.map(c=>`<button class="${m[1]==='f'?'pic':''}">${face(c,m[1])}</button>`).join('');
+    const o=options(cur),g=gone();
+    $('opts').innerHTML=o.map(c=>`<button class="${m[1]==='f'?'pic':''}"${g.includes(c.id)?' disabled':''}>${face(c,m[1])}</button>`).join('');
     [...$('opts').children].forEach((b,i)=>{
-      if(m[1]==='f')b.firstChild.ariaLabel='Варіант '+(i+1);
+      if(m[1]==='f')b.firstChild.ariaLabel=F(L.opt,i+1);
       b.onclick=()=>{
         const ok=o[i]===cur;grade(ok);
         [...$('opts').children].forEach((x,j)=>{x.disabled=true;if(o[j]===cur)x.classList.add('good');else if(j===i)x.classList.add('bad')});
-        show(ok?'Правильно':'Ні',true,o[i]);
+        show(ok,true,o[i]);
       }});
   }
 }
-function show(v,btn,mine){
+function show(ok,btn,mine){
   done=!!btn;const c=cur,x=mine&&mine!==c?mine:null;
   if(S().mode.includes('m')){gm.mark({...(x?{[x.id]:'bad'}:{}),[c.id]:'good'});gm.look(x?[c.id,x.id]:[c.id],700*G.k)}
-  $('res').innerHTML=flag(c)+`<div>${v?`<span id="verd" style="color:var(--${v==='Правильно'?'ok':'red'})">${v}</span>`:''}<b>${c.name}</b>${c.cap}</div>${c.note?`<p>${c.note}</p>`:''}${x?`<div class="mine">${flag(x)}<div><span>Ви обрали</span><b>${x.name}</b>${x.cap}</div></div>`:''}${btn?'<button id="next" class="pri">Далі</button>':''}`;
+  $('res').innerHTML=flag(c)+`<div>${ok===undefined?'':`<span id="verd" style="color:var(--${ok?'ok':'red'})">${ok?L.yes:L.no}</span>`}<b>${c.name}</b>${c.cap}</div>${c.note?`<p>${c.note}</p>`:''}${x?`<div class="mine">${flag(x)}<div><span>${L.mine}</span><b>${x.name}</b>${x.cap}</div></div>`:''}${btn?`<button id="next" class="pri">${L.next}</button>`:''}`;
   $('res').hidden=false;
   if(btn){$('next').onclick=ask;$('next').focus({preventScroll:true})}
   $('res').scrollIntoView({block:'nearest'});
@@ -332,45 +353,61 @@ function grade(ok){
   if(!ok||!o||o[1]<=now||o[0]===0)st.s[k]=[b,now+GAP[b]];
   if(st.day.d!==today())st.day={d:today(),n:0,ok:0};
   st.day.n++;if(ok)st.day.ok++;
+  if(ok&&st.off){const a=st.r[rk()]??=[];if(!a.includes(cur.id))a.push(cur.id)}
   last=[...last,cur.id].slice(-3);save();stats();
 }
+function again(){const ids=pool().map(c=>c.id);st.r[rk()]=(st.r[rk()]||[]).filter(i=>!ids.includes(i));last=[];save();stats();ask();scrollTo({top:0,behavior:'smooth'})}
 function stats(){
   const P=pool(),lv=P.map(c=>(st.s[key(c)]||[-1])[0]),kn=lv.filter(x=>x>=3).length,ln=lv.filter(x=>x>=0&&x<3).length;
   $('bar').innerHTML=`<i style="width:${kn/P.length*100}%"></i><i style="width:${ln/P.length*100}%"></i>`;
-  $('stat').textContent=`Засвоєно: ${kn}. У вивченні: ${ln}. Нових: ${P.length-kn-ln}.`;
-  $('day').textContent=st.day.d===today()&&st.day.n?`Сьогодні правильних відповідей: ${st.day.ok} з ${st.day.n}.`:'Сьогодні відповідей ще немає.';
+  $('stat').textContent=F(L.stat,kn,ln,P.length-kn-ln);
+  $('day').textContent=st.day.d===today()&&st.day.n?F(L.day,st.day.ok,st.day.n):L.day0;
+  const g=gone(),n=P.filter(c=>g.includes(c.id)).length;
+  $('rnd').hidden=!st.off;$('again').hidden=!n;$('round').textContent=F(L.round,n,P.length);
 }
 function atlas(){
-  const n=s=>s.toLowerCase().replace(/[’ʼ`]/g,"'"),q=n($('find').value.trim());
-  $('list').innerHTML=Object.keys(G.reg).map(r=>{const L=all.filter(c=>c.r===r&&n(c.name+' '+c.cap).includes(q)).sort((a,b)=>a.name.localeCompare(b.name,'uk'));
-    return L.length?`<h2>${G.reg[r]}</h2><div class="grid">${L.map(c=>`<div>${flag(c)}<b>${c.name}</b><span>${c.cap}</span></div>`).join('')}</div>`:''}).join('')||'<p>Нічого не знайдено.</p>';
+  const n=s=>s.toLocaleLowerCase(st.lang).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[’ʼ`]/g,"'"),q=n($('find').value.trim());
+  $('list').innerHTML=Object.keys(T.reg).map(r=>{const A=all.filter(c=>c.r===r&&n(c.name+' '+c.cap).includes(q)).sort((a,b)=>a.name.localeCompare(b.name,st.lang));
+    return A.length?`<h2>${T.reg[r]}</h2><div class="grid">${A.map(c=>`<div>${flag(c)}<b>${c.name}</b><span>${c.cap}</span></div>`).join('')}</div>`:''}).join('')||`<p>${L.none}</p>`;
 }
-const hint=()=>{$('acap').textContent='Торкніться '+G.of+', щоб побачити назву.'};
+const hint=()=>{$('acap').textContent=T.hint};
 const tab=a=>{$('game').hidden=a;$('atlas').hidden=!a;$('tG').ariaPressed=!a;$('tA').ariaPressed=a;scrollTo(0,0);if(!a)return;atlas();
-  const g=G;loadMap(G).then(()=>{if(am||g!==G||$('atlas').hidden)return;am=mapBox($('amap'),id=>{const c=by[id];am.mark({[id]:'sel'});$('acap').innerHTML=flag(c)+`<div><b>${c.name}</b>${c.cap}</div>`});am.region($('areg').value)},()=>{$('acap').textContent='Карту не вдалося завантажити.'})};
+  const g=G;loadMap(G).then(()=>{if(am||g!==G||$('atlas').hidden)return;am=mapBox($('amap'),id=>{const c=by[id];am.mark({[id]:'sel'});$('acap').innerHTML=flag(c)+`<div><b>${c.name}</b>${c.cap}</div>`});am.region($('areg').value)},()=>{$('acap').textContent=L.mapfail})};
 $('areg').onchange=()=>{am?.region($('areg').value);hint()};
 $('tG').onclick=()=>tab(false);$('tA').onclick=()=>tab(true);$('find').oninput=atlas;
 for(const i of['mode','reg','ans'])$(i).onchange=e=>{S()[i]=e.target.value;last=[];save();stats();ask();scrollTo({top:0,behavior:'smooth'})};
+$('offs').onchange=e=>{st.off=e.target.checked;st.r={};last=[];save();stats();ask()};
+$('again').onclick=again;
+$('lang').onchange=e=>{st.lang=e.target.value;setLang();setGame(st.game)};
+let offS='';const setOff=()=>{$('off').textContent=L[offS]};
+function setLang(){
+  if(!UI[st.lang])st.lang='uk';
+  L=UI[st.lang];document.documentElement.lang=st.lang;document.title=L.title;
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=L[e.dataset.t]);
+  for(const g in GAMES){const N={};if(NAMES[st.lang])for(const s of NAMES[st.lang][g].split('\n')){const [id,...v]=s.split('|');N[id]=v}
+    for(const c of GAMES[g].items)[c.name,c.cap,c.note]=N[c.id]||c.uk}
+  $('lang').value=st.lang;$('offs').checked=st.off;if($('off'))$('off').textContent=offS&&L[offS];
+}
 function setGame(g){
+  T=L.g[g];
   G=GAMES[g];st.game=g;all=G.items;by=G.by;rank=G.rank;maps=G.maps||null;
   document.body.classList.toggle('usa',g==='us');
   gm?.off();am?.off();gm=am=sel=null;last=[];
   $('gW').ariaPressed=g==='world';$('gU').ariaPressed=g==='us';
-  const o=Object.entries(G.reg).map(([k,v])=>`<option value="${k}">${v}</option>`).join(''),w=G.one.toLowerCase();
-  $('reg').innerHTML=`<option value="all">${G.all}</option>`+o;$('areg').innerHTML=$('reg').innerHTML;
-  $('mode').innerHTML=[['fc','Прапор → '+w],['cf',G.one+' → прапор'],['cs',G.one+' → столиця'],['sc','Столиця → '+w],['fs','Прапор → столиця'],['mc','Місце на карті → '+w],['cm',G.one+' → місце на карті']].map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  const opt=o=>Object.entries(o).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
+  $('areg').innerHTML=$('reg').innerHTML=opt({all:T.all,...T.reg});$('mode').innerHTML=opt(T.modes);
   for(const i of['mode','reg','ans'])$(i).value=S()[i];
-  $('find').value='';$('find').placeholder=G.one+' або столиця';$('find').ariaLabel='Пошук: '+w+' або столиця';$('foot').textContent=G.foot;hint();
+  $('find').value='';$('find').placeholder=$('find').ariaLabel=T.ph;$('foot').textContent=T.foot;hint();
   save();stats();ask();if(!$('atlas').hidden)tab(true);
 }
 $('gW').onclick=()=>setGame('world');$('gU').onclick=()=>setGame('us');
-let arm=0;$('wipe').onclick=()=>{if(!arm){$('wipe').textContent='Натисніть ще раз, щоб стерти все';arm=setTimeout(()=>{arm=0;$('wipe').textContent='Скинути прогрес'},4000);return}
-  clearTimeout(arm);arm=0;$('wipe').textContent='Скинути прогрес';const u=st.game==='us';for(const k in st.s)if(k.startsWith('us:')===u)delete st.s[k];last=[];save();stats();ask()};
+let arm=0;$('wipe').onclick=()=>{if(!arm){$('wipe').textContent=L.wipe2;arm=setTimeout(()=>{arm=0;$('wipe').textContent=L.wipe},4000);return}
+  clearTimeout(arm);arm=0;$('wipe').textContent=L.wipe;const u=st.game==='us';for(const k in st.s)if(k.startsWith('us:')===u)delete st.s[k];for(const k in st.r)if(k.startsWith('us:')===u)delete st.r[k];last=[];save();stats();ask()};
 addEventListener('keydown',e=>{if($('game').hidden||/SELECT|INPUT/.test(e.target.tagName))return;const b=$('opts').children[e.key-1];if(b&&!b.disabled)b.click()});
-const start=()=>{load();setGame(GAMES[st.game]?st.game:'world')};
+const start=()=>{load();setLang();setGame(GAMES[st.game]?st.game:'world')};
 start();loadMap(GAMES.world).catch(()=>{});
 navigator.storage?.persist?.().catch(()=>{});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{$('off').textContent='Готово до роботи без інтернету.'}).catch(()=>{$('off').textContent='Офлайн-режим недоступний: сторінку треба відкрити за адресою https.'});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').then(()=>navigator.serviceWorker.ready).then(()=>{offS='offOk';setOff()}).catch(()=>{offS='offNo';setOff()});
 }
 </script>
 </body>
