@@ -34,6 +34,8 @@ button{cursor:pointer;padding:8px 16px}
 .w{max-width:760px;margin:auto;padding-inline:16px}
 .flag{aspect-ratio:4/3;background-size:1000% auto;background-repeat:no-repeat}
 .flag.us{aspect-ratio:3/2}
+/* Сторінку можна лише гортати: масштабується тільки карта. */
+*{touch-action:pan-x pan-y}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -96,6 +98,8 @@ nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 <style>
 .map{position:relative;background:var(--sea);height:min(48vh,440px);min-height:300px;overflow:hidden}
 .map svg{width:100%;height:100%;display:block;touch-action:none;cursor:grab;user-select:none;-webkit-user-select:none}
+/* svg і все в ньому: жести обробляє скрипт карти */
+.map,.map *{touch-action:none;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 .map path{fill:var(--land);stroke:var(--sea);stroke-width:.8px;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .map path.no{fill:var(--off)}
 .map circle{fill:var(--land);stroke:var(--ink);stroke-width:1.4px;vector-effect:non-scaling-stroke}
@@ -122,6 +126,7 @@ nav button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
 .set h2{font-size:17px;margin-bottom:12px}
 .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 label{font-size:14px;color:var(--mute);display:grid;gap:4px}
+select,input{font-size:16px} /* менший шрифт змушує iOS наближати сторінку */
 select{width:100%;padding:0 10px;color:var(--ink)}
 .tog{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;margin-top:18px;cursor:pointer}
 .tog input{width:26px;height:26px;min-height:0;margin:0;accent-color:var(--ok)}
@@ -428,6 +433,9 @@ function setGame(g){
 $('gW').onclick=()=>setGame('world');$('gU').onclick=()=>setGame('us');
 let arm=0;$('wipe').onclick=()=>{if(!arm){$('wipe').textContent=L.wipe2;arm=setTimeout(()=>{arm=0;$('wipe').textContent=L.wipe},4000);return}
   clearTimeout(arm);arm=0;$('wipe').textContent=L.wipe;const u=st.game==='us';for(const k in st.s)if(k.startsWith('us:')===u)delete st.s[k];for(const k in st.r)if(k.startsWith('us:')===u)delete st.r[k];last=[];save();stats();ask()};
+// Safari на iOS не завжди зважає на touch-action, тому жест масштабування сторінки скасовуємо й тут.
+for(const n of['gesturestart','gesturechange'])document.addEventListener(n,e=>e.preventDefault(),{passive:false});
+document.addEventListener('touchmove',e=>{if(e.touches.length>1&&e.cancelable)e.preventDefault()},{passive:false});
 addEventListener('keydown',e=>{if($('game').hidden||/SELECT|INPUT/.test(e.target.tagName))return;const b=$('opts').children[e.key-1];if(b&&!b.disabled)b.click()});
 const start=()=>{load();setLang();setGame(GAMES[st.game]?st.game:'world')};
 start();loadMap(GAMES.world).catch(()=>{});
