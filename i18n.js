@@ -500,8 +500,8 @@ wy|Wyoming|Cheyenne`
 const UI = {
 uk: {
   title:'Прапори і столиці', play:'Гра', atlas:'Атлас', world:'Країни світу', us:'Штати США',
-  setup:'Налаштування', q:'Питання', region:'Регіон', answer:'Відповідь', pick:'Обрати з чотирьох', recall:'Пригадати самостійно', lang:'Мова',
-  stat:'Засвоєно: {0}. У вивченні: {1}. Нових: {2}.', day:'Сьогодні правильних відповідей: {0} з {1}.', day0:'Сьогодні відповідей ще немає.',
+  setup:'Налаштування', q:'Режим гри', prog:'Прогрес', grp:{flags:'Прапори',maps:'Карта',caps:'Столиці'}, region:'Регіон', answer:'Відповідь', pick:'Обрати з чотирьох', recall:'Пригадати самостійно', lang:'Мова',
+  stat:'Засвоєно: {0}. У вивченні: {1}. Нових: {2}.', day:'сьогодні правильно {0} з {1}', day0:'сьогодні ще не грали',
   info:'Помилка повертається за хвилину, правильна відповідь – через дедалі довший проміжок: 10 хвилин, день, 3 дні, тиждень, 3 тижні. Прогрес зберігається на цьому пристрої, окремо для кожного браузера.',
   offOk:'Готово до роботи без інтернету.', offNo:'Офлайн-режим недоступний: сторінку треба відкрити за адресою https.',
   wipe:'Скинути прогрес', wipe2:'Натисніть ще раз, щоб стерти все',
@@ -525,8 +525,8 @@ uk: {
     foot:'Перелік: 50 штатів. Округ Колумбія не є штатом, тому на карті він сірий. Аляску й Гаваї показано врізками. Прапори зведено до пропорції 3:2, окрім Огайо та Род-Айленду. Прапори: Вікісховище, суспільне надбання. Карта: Бюро перепису населення США.'}}},
 en: {
   title:'Flags and capitals', play:'Play', atlas:'Atlas', world:'Countries', us:'US states',
-  setup:'Settings', q:'Question', region:'Region', answer:'Answer', pick:'Choose from four', recall:'Recall it yourself', lang:'Language',
-  stat:'Learned: {0}. In progress: {1}. New: {2}.', day:'Correct answers today: {0} of {1}.', day0:'No answers yet today.',
+  setup:'Settings', q:'Game mode', prog:'Progress', grp:{flags:'Flags',maps:'Map',caps:'Capitals'}, region:'Region', answer:'Answer', pick:'Choose from four', recall:'Recall it yourself', lang:'Language',
+  stat:'Learned: {0}. In progress: {1}. New: {2}.', day:'today {0} of {1} correct', day0:'not played today',
   info:'A mistake comes back in a minute; a correct answer comes back after longer and longer gaps: 10 minutes, a day, 3 days, a week, 3 weeks. Progress is saved on this device, separately in each browser.',
   offOk:'Ready to work offline.', offNo:'Offline mode is unavailable: open the page over https.',
   wipe:'Reset progress', wipe2:'Press again to erase everything',
@@ -550,8 +550,8 @@ en: {
     foot:'The list: 50 states. The District of Columbia is not a state, so it is grey on the map. Alaska and Hawaii are insets. Flags are fitted to 3:2, except Ohio and Rhode Island. Flags: Wikimedia Commons, public domain. Map: US Census Bureau.'}}},
 tr: {
   title:'Bayraklar ve başkentler', play:'Oyun', atlas:'Atlas', world:'Dünya ülkeleri', us:'ABD eyaletleri',
-  setup:'Ayarlar', q:'Soru', region:'Bölge', answer:'Cevap', pick:'Dört seçenekten seç', recall:'Kendin hatırla', lang:'Dil',
-  stat:'Öğrenilen: {0}. Öğreniliyor: {1}. Yeni: {2}.', day:'Bugünkü doğru cevaplar: {0} / {1}.', day0:'Bugün henüz cevap yok.',
+  setup:'Ayarlar', q:'Oyun modu', prog:'İlerleme', grp:{flags:'Bayraklar',maps:'Harita',caps:'Başkentler'}, region:'Bölge', answer:'Cevap', pick:'Dört seçenekten seç', recall:'Kendin hatırla', lang:'Dil',
+  stat:'Öğrenilen: {0}. Öğreniliyor: {1}. Yeni: {2}.', day:'bugün doğru: {0} / {1}', day0:'bugün oynanmadı',
   info:'Yanlış cevap bir dakika sonra, doğru cevap ise giderek uzayan aralıklarla geri gelir: 10 dakika, 1 gün, 3 gün, 1 hafta, 3 hafta. İlerleme bu cihazda, her tarayıcı için ayrı kaydedilir.',
   offOk:'İnternetsiz çalışmaya hazır.', offNo:'Çevrimdışı mod kullanılamıyor: sayfayı https adresinden açın.',
   wipe:'İlerlemeyi sıfırla', wipe2:'Hepsini silmek için yeniden basın',
